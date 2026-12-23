@@ -1,0 +1,760 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-23T16:45:00+00:00",
+  "season": "2026/2027",
+  "api_configured": false,
+  "model_scope": "Maç sonuçları, gol sayıları, Elo, son 6 maç, saha ayrımı ve dinlenme. xG, kadro ve taktik verisi dahil değil.",
+  "catboost_enabled": true,
+  "leagues": [
+    {
+      "code": "PL",
+      "name": "Premier League",
+      "country": "İngiltere",
+      "data_issues": [
+        "115 geçmiş fikstürün sonucu eksik (2 günden eski).",
+        "Son doğrulanmış maç 28 günden daha eski."
+      ],
+      "warnings": [],
+      "coverage": {
+        "2020": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2021": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2022": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2023": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2024": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2025": {
+          "finished": 353,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2026": {
+          "finished": 45,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        }
+      },
+      "last_result": "2026-09-20",
+      "current_source": "OpenFootball",
+      "predictions": [],
+      "evaluation": {
+        "validation_season": "2023/2024",
+        "test_season": "2024/2025",
+        "weights": {
+          "poisson": 0.4226865532627861,
+          "dixon_coles": 0.4559255645034489,
+          "elo": 4.1633363423443376e-17,
+          "catboost": 0.12138788223376501
+        },
+        "validation": {
+          "poisson": {
+            "n": 380,
+            "log_loss": 0.9291600510120182,
+            "brier": 0.5471077113109005,
+            "rps": 0.18979764666677548,
+            "accuracy": 0.5868421052631579
+          },
+          "dixon_coles": {
+            "n": 380,
+            "log_loss": 0.9287337292849476,
+            "brier": 0.5467584603527401,
+            "rps": 0.18973943817374872,
+            "accuracy": 0.5868421052631579
+          },
+          "elo": {
+            "n": 380,
+            "log_loss": 0.9389941764529295,
+            "brier": 0.5535979413157522,
+            "rps": 0.19261494301524942,
+            "accuracy": 0.5763157894736842
+          },
+          "catboost": {
+            "n": 380,
+            "log_loss": 0.9438313173847555,
+            "brier": 0.556444395253399,
+            "rps": 0.19385574290089938,
+            "accuracy": 0.5921052631578947
+          },
+          "baseline": {
+            "n": 380,
+            "log_loss": 1.0552187498087635,
+            "brier": 0.6380848283626588,
+            "rps": 0.234313999193926,
+            "accuracy": 0.4605263157894737
+          },
+          "ensemble": {
+            "n": 380,
+            "log_loss": 0.9286008249442025,
+            "brier": 0.5464947116587069,
+            "rps": 0.18957906257274895,
+            "accuracy": 0.5815789473684211,
+            "score_accuracy": 0.11842105263157894
+          }
+        },
+        "test": {
+          "poisson": {
+            "n": 380,
+            "log_loss": 0.9910043091548048,
+            "brier": 0.5927374651249552,
+            "rps": 0.2044689892074459,
+            "accuracy": 0.5210526315789473
+          },
+          "dixon_coles": {
+            "n": 380,
+            "log_loss": 0.9908777937974343,
+            "brier": 0.5926953345183539,
+            "rps": 0.204461967439679,
+            "accuracy": 0.5210526315789473
+          },
+          "elo": {
+            "n": 380,
+            "log_loss": 0.9869664584334145,
+            "brier": 0.589847111242245,
+            "rps": 0.20202721976835206,
+            "accuracy": 0.5263157894736842
+          },
+          "catboost": {
+            "n": 380,
+            "log_loss": 0.9876767354204968,
+            "brier": 0.5897985332176573,
+            "rps": 0.20210997017826016,
+            "accuracy": 0.5210526315789473
+          },
+          "baseline": {
+            "n": 380,
+            "log_loss": 1.0797230272219591,
+            "brier": 0.6545029749501566,
+            "rps": 0.23461992260052614,
+            "accuracy": 0.40789473684210525
+          },
+          "ensemble": {
+            "n": 380,
+            "log_loss": 0.9886311503936345,
+            "brier": 0.5908907386127888,
+            "rps": 0.20350758845378472,
+            "accuracy": 0.531578947368421,
+            "score_accuracy": 0.11052631578947368
+          }
+        }
+      }
+    },
+    {
+      "code": "BL1",
+      "name": "Bundesliga",
+      "country": "Almanya",
+      "data_issues": [
+        "93 geçmiş fikstürün sonucu eksik (2 günden eski).",
+        "Son doğrulanmış maç 28 günden daha eski."
+      ],
+      "warnings": [],
+      "coverage": {
+        "2020": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2021": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2022": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2023": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2024": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2025": {
+          "finished": 294,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2026": {
+          "finished": 33,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        }
+      },
+      "last_result": "2026-09-20",
+      "current_source": "OpenFootball",
+      "predictions": [],
+      "evaluation": {
+        "validation_season": "2023/2024",
+        "test_season": "2024/2025",
+        "weights": {
+          "poisson": 1.6049980388729374e-17,
+          "dixon_coles": 0.0,
+          "elo": 0.4302183865737872,
+          "catboost": 0.5697816134262129
+        },
+        "validation": {
+          "poisson": {
+            "n": 306,
+            "log_loss": 0.993121140565008,
+            "brier": 0.592776623040511,
+            "rps": 0.19891422672954484,
+            "accuracy": 0.5098039215686274
+          },
+          "dixon_coles": {
+            "n": 306,
+            "log_loss": 0.9874553336252606,
+            "brier": 0.5900373538379625,
+            "rps": 0.1984576818624534,
+            "accuracy": 0.5098039215686274
+          },
+          "elo": {
+            "n": 306,
+            "log_loss": 0.9688514770583615,
+            "brier": 0.5783793456677242,
+            "rps": 0.1940321119337843,
+            "accuracy": 0.5065359477124183
+          },
+          "catboost": {
+            "n": 306,
+            "log_loss": 0.9657798449292821,
+            "brier": 0.5754384422222654,
+            "rps": 0.19362954805041468,
+            "accuracy": 0.5359477124183006
+          },
+          "baseline": {
+            "n": 306,
+            "log_loss": 1.0755525194569568,
+            "brier": 0.6506845934553097,
+            "rps": 0.22783883778786404,
+            "accuracy": 0.43790849673202614
+          },
+          "ensemble": {
+            "n": 306,
+            "log_loss": 0.9634510355519804,
+            "brier": 0.5741519928826263,
+            "rps": 0.19275325224924836,
+            "accuracy": 0.5032679738562091,
+            "score_accuracy": 0.1503267973856209
+          }
+        },
+        "test": {
+          "poisson": {
+            "n": 306,
+            "log_loss": 1.0221964495549714,
+            "brier": 0.6114333630999025,
+            "rps": 0.21126379310141705,
+            "accuracy": 0.48366013071895425
+          },
+          "dixon_coles": {
+            "n": 306,
+            "log_loss": 1.0219368151421582,
+            "brier": 0.6109712636712856,
+            "rps": 0.21118677652998094,
+            "accuracy": 0.4803921568627451
+          },
+          "elo": {
+            "n": 306,
+            "log_loss": 1.043384384402467,
+            "brier": 0.6241214522503629,
+            "rps": 0.21582437884347702,
+            "accuracy": 0.4869281045751634
+          },
+          "catboost": {
+            "n": 306,
+            "log_loss": 1.0380973286788289,
+            "brier": 0.6229486410064657,
+            "rps": 0.21762231307028823,
+            "accuracy": 0.46405228758169936
+          },
+          "baseline": {
+            "n": 306,
+            "log_loss": 1.092973264547,
+            "brier": 0.6639958047139485,
+            "rps": 0.23777766785630142,
+            "accuracy": 0.38562091503267976
+          },
+          "ensemble": {
+            "n": 306,
+            "log_loss": 1.0359345200503414,
+            "brier": 0.6207080482241483,
+            "rps": 0.21570092492886186,
+            "accuracy": 0.48366013071895425,
+            "score_accuracy": 0.0718954248366013
+          }
+        }
+      }
+    },
+    {
+      "code": "PD",
+      "name": "La Liga",
+      "country": "İspanya",
+      "data_issues": [
+        "106 geçmiş fikstürün sonucu eksik (2 günden eski).",
+        "Son doğrulanmış maç 28 günden daha eski."
+      ],
+      "warnings": [],
+      "coverage": {
+        "2020": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2021": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2022": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2023": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2024": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2025": {
+          "finished": 365,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2026": {
+          "finished": 64,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        }
+      },
+      "last_result": "2026-09-20",
+      "current_source": "OpenFootball",
+      "predictions": [],
+      "evaluation": {
+        "validation_season": "2023/2024",
+        "test_season": "2024/2025",
+        "weights": {
+          "poisson": 0.1301928821095544,
+          "dixon_coles": 0.09786834211414916,
+          "elo": 0.6400963137759034,
+          "catboost": 0.13184246200039323
+        },
+        "validation": {
+          "poisson": {
+            "n": 380,
+            "log_loss": 0.9648758412702947,
+            "brier": 0.5741887737314879,
+            "rps": 0.18724293727361005,
+            "accuracy": 0.531578947368421
+          },
+          "dixon_coles": {
+            "n": 380,
+            "log_loss": 0.9647985596812781,
+            "brier": 0.5743079997725882,
+            "rps": 0.1872628082804601,
+            "accuracy": 0.5342105263157895
+          },
+          "elo": {
+            "n": 380,
+            "log_loss": 0.9581577279566288,
+            "brier": 0.5716610026538873,
+            "rps": 0.18643944871797366,
+            "accuracy": 0.5368421052631579
+          },
+          "catboost": {
+            "n": 380,
+            "log_loss": 0.964874154854691,
+            "brier": 0.5725385244761604,
+            "rps": 0.18684124753881745,
+            "accuracy": 0.55
+          },
+          "baseline": {
+            "n": 380,
+            "log_loss": 1.075505510179698,
+            "brier": 0.650487269765432,
+            "rps": 0.2239518252854517,
+            "accuracy": 0.4394736842105263
+          },
+          "ensemble": {
+            "n": 380,
+            "log_loss": 0.9569494165990019,
+            "brier": 0.5699234819893348,
+            "rps": 0.18572911876880954,
+            "accuracy": 0.5447368421052632,
+            "score_accuracy": 0.15
+          }
+        },
+        "test": {
+          "poisson": {
+            "n": 380,
+            "log_loss": 0.973413479500195,
+            "brier": 0.5776336514879981,
+            "rps": 0.19582704795018877,
+            "accuracy": 0.5289473684210526
+          },
+          "dixon_coles": {
+            "n": 380,
+            "log_loss": 0.9734180790576556,
+            "brier": 0.5776323180349245,
+            "rps": 0.19582682570800986,
+            "accuracy": 0.531578947368421
+          },
+          "elo": {
+            "n": 380,
+            "log_loss": 0.9745675472045873,
+            "brier": 0.5790147255595957,
+            "rps": 0.1960676287563874,
+            "accuracy": 0.5473684210526316
+          },
+          "catboost": {
+            "n": 380,
+            "log_loss": 0.9931760350820344,
+            "brier": 0.5928230665544068,
+            "rps": 0.2011431952037109,
+            "accuracy": 0.5236842105263158
+          },
+          "baseline": {
+            "n": 380,
+            "log_loss": 1.0714294037305663,
+            "brier": 0.6478159828186157,
+            "rps": 0.22866496394774383,
+            "accuracy": 0.44473684210526315
+          },
+          "ensemble": {
+            "n": 380,
+            "log_loss": 0.9737216630503204,
+            "brier": 0.5783664221682978,
+            "rps": 0.1958275887730325,
+            "accuracy": 0.5578947368421052,
+            "score_accuracy": 0.14473684210526316
+          }
+        }
+      }
+    },
+    {
+      "code": "SA",
+      "name": "Serie A",
+      "country": "İtalya",
+      "data_issues": [
+        "110 geçmiş fikstürün sonucu eksik (2 günden eski).",
+        "Son doğrulanmış maç 28 günden daha eski."
+      ],
+      "warnings": [],
+      "coverage": {
+        "2020": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2021": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2022": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2023": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2024": {
+          "finished": 370,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2025": {
+          "finished": 344,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2026": {
+          "finished": 50,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        }
+      },
+      "last_result": "2026-09-20",
+      "current_source": "OpenFootball",
+      "predictions": [],
+      "evaluation": {
+        "validation_season": "2023/2024",
+        "test_season": "2024/2025",
+        "weights": {
+          "poisson": 0.0,
+          "dixon_coles": 0.2555044730990839,
+          "elo": 0.006956902069351359,
+          "catboost": 0.7375386248315647
+        },
+        "validation": {
+          "poisson": {
+            "n": 380,
+            "log_loss": 0.9895459483961151,
+            "brier": 0.590633187698681,
+            "rps": 0.19145974064306234,
+            "accuracy": 0.5236842105263158
+          },
+          "dixon_coles": {
+            "n": 380,
+            "log_loss": 0.9868015939388612,
+            "brier": 0.5892852482282808,
+            "rps": 0.19123508406466233,
+            "accuracy": 0.5236842105263158
+          },
+          "elo": {
+            "n": 380,
+            "log_loss": 0.9887236872576937,
+            "brier": 0.5901160941895665,
+            "rps": 0.19063804457991923,
+            "accuracy": 0.5342105263157895
+          },
+          "catboost": {
+            "n": 380,
+            "log_loss": 0.9780375471658075,
+            "brier": 0.5858553054821729,
+            "rps": 0.19003869030825207,
+            "accuracy": 0.5421052631578948
+          },
+          "baseline": {
+            "n": 380,
+            "log_loss": 1.0882272822608048,
+            "brier": 0.6590488707985304,
+            "rps": 0.22502213026468945,
+            "accuracy": 0.41842105263157897
+          },
+          "ensemble": {
+            "n": 380,
+            "log_loss": 0.9770034912604291,
+            "brier": 0.584242665027794,
+            "rps": 0.18936954355621388,
+            "accuracy": 0.5368421052631579,
+            "score_accuracy": 0.1631578947368421
+          }
+        },
+        "test": {
+          "poisson": {
+            "n": 370,
+            "log_loss": 0.9775606065124616,
+            "brier": 0.5843324962828897,
+            "rps": 0.18909999017428417,
+            "accuracy": 0.5135135135135135
+          },
+          "dixon_coles": {
+            "n": 370,
+            "log_loss": 0.9733198495250343,
+            "brier": 0.5826561957213869,
+            "rps": 0.188820606747367,
+            "accuracy": 0.518918918918919
+          },
+          "elo": {
+            "n": 370,
+            "log_loss": 0.974260507697908,
+            "brier": 0.5847758829260619,
+            "rps": 0.18863020344061832,
+            "accuracy": 0.527027027027027
+          },
+          "catboost": {
+            "n": 370,
+            "log_loss": 0.9740825014479199,
+            "brier": 0.5825064400214117,
+            "rps": 0.18754643012734434,
+            "accuracy": 0.5459459459459459
+          },
+          "baseline": {
+            "n": 370,
+            "log_loss": 1.0897086125345972,
+            "brier": 0.6604187083638582,
+            "rps": 0.2265798190918549,
+            "accuracy": 0.4027027027027027
+          },
+          "ensemble": {
+            "n": 370,
+            "log_loss": 0.9702668798936258,
+            "brier": 0.5801952086058588,
+            "rps": 0.18694961490413337,
+            "accuracy": 0.5432432432432432,
+            "score_accuracy": 0.15945945945945947
+          }
+        }
+      }
+    },
+    {
+      "code": "FL1",
+      "name": "Ligue 1",
+      "country": "Fransa",
+      "data_issues": [
+        "85 geçmiş fikstürün sonucu eksik (2 günden eski).",
+        "Son doğrulanmış maç 28 günden daha eski."
+      ],
+      "warnings": [],
+      "coverage": {
+        "2020": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2021": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2022": {
+          "finished": 380,
+          "fixtures": 380,
+          "source": "OpenFootball"
+        },
+        "2023": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2024": {
+          "finished": 306,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2025": {
+          "finished": 282,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        },
+        "2026": {
+          "finished": 41,
+          "fixtures": 306,
+          "source": "OpenFootball"
+        }
+      },
+      "last_result": "2026-09-20",
+      "current_source": "OpenFootball",
+      "predictions": [],
+      "evaluation": {
+        "validation_season": "2023/2024",
+        "test_season": "2024/2025",
+        "weights": {
+          "poisson": 0.20060550815726516,
+          "dixon_coles": 0.18094140399257785,
+          "elo": 0.6184530878501571,
+          "catboost": 0.0
+        },
+        "validation": {
+          "poisson": {
+            "n": 306,
+            "log_loss": 1.0381807524621984,
+            "brier": 0.6250755444572396,
+            "rps": 0.21385747126235488,
+            "accuracy": 0.4803921568627451
+          },
+          "dixon_coles": {
+            "n": 306,
+            "log_loss": 1.038586889631785,
+            "brier": 0.6258677590555239,
+            "rps": 0.21398950702873562,
+            "accuracy": 0.48366013071895425
+          },
+          "elo": {
+            "n": 306,
+            "log_loss": 1.0355988226854727,
+            "brier": 0.6219721323089183,
+            "rps": 0.2124848460317089,
+            "accuracy": 0.477124183006536
+          },
+          "catboost": {
+            "n": 306,
+            "log_loss": 1.0482222130869412,
+            "brier": 0.6292882201373303,
+            "rps": 0.21488287326494537,
+            "accuracy": 0.4542483660130719
+          },
+          "baseline": {
+            "n": 306,
+            "log_loss": 1.08725219727504,
+            "brier": 0.6592652183678392,
+            "rps": 0.23219078741509608,
+            "accuracy": 0.39215686274509803
+          },
+          "ensemble": {
+            "n": 306,
+            "log_loss": 1.0339413784526634,
+            "brier": 0.6214461463617936,
+            "rps": 0.21226341736391854,
+            "accuracy": 0.477124183006536,
+            "score_accuracy": 0.12418300653594772
+          }
+        },
+        "test": {
+          "poisson": {
+            "n": 306,
+            "log_loss": 0.9671977317905252,
+            "brier": 0.5739347224639381,
+            "rps": 0.20636602799134338,
+            "accuracy": 0.5620915032679739
+          },
+          "dixon_coles": {
+            "n": 306,
+            "log_loss": 0.9715509532023143,
+            "brier": 0.5765034822607593,
+            "rps": 0.20679415462414694,
+            "accuracy": 0.5620915032679739
+          },
+          "elo": {
+            "n": 306,
+            "log_loss": 0.9756419935102375,
+            "brier": 0.5779610913360536,
+            "rps": 0.2071130801842485,
+            "accuracy": 0.5588235294117647
+          },
+          "catboost": {
+            "n": 306,
+            "log_loss": 0.9802116438087506,
+            "brier": 0.5803144461188042,
+            "rps": 0.20712178106759915,
+            "accuracy": 0.5424836601307189
+          },
+          "baseline": {
+            "n": 306,
+            "log_loss": 1.0540810785772967,
+            "brier": 0.6374554391155668,
+            "rps": 0.2366963924773694,
+            "accuracy": 0.4673202614379085
+          },
+          "ensemble": {
+            "n": 306,
+            "log_loss": 0.9702809202313737,
+            "brier": 0.5751915294510932,
+            "rps": 0.2061517459429441,
+            "accuracy": 0.5490196078431373,
+            "score_accuracy": 0.10784313725490197
+          }
+        }
+      }
+    }
+  ]
+}

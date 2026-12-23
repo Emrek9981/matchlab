@@ -1,5 +1,6 @@
 """Licensed data adapters; strict validation, no scraping and no credentials in outputs."""
 import json, os, re, time, unicodedata
+from collections import deque
 from datetime import datetime, date, timezone
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError,URLError
@@ -13,6 +14,9 @@ LEAGUES={
  "PD":("La Liga","es.1","İspanya"),
  "SA":("Serie A","it.1","İtalya"),
  "FL1":("Ligue 1","fr.1","Fransa"),
+ "PPL":("Primeira Liga","pt.1","Portekiz"),
+ "DED":("Eredivisie","nl.1","Hollanda"),
+ "ELC":("Championship","en.2","İngiltere"),
 }
 BASE="https://raw.githubusercontent.com/openfootball/football.json/master"
 # Explicit stable aliases only. Do not fuzzy-join different clubs.
@@ -35,12 +39,22 @@ def norm(raw):
     s=" ".join(w for w in s.split() if w not in {"fc","afc","cf","ac","sc","sv","vfb","vfl","ud","cd","ca","as","ss","us","cfc","sco","ogc","rc","rcd","sd","real","calcio"} or w=="real")
     return ALIASES.get(s,s)
 
+_official_calls=deque()
+def throttle_official():
+    # Free API: 10 requests per 60 seconds, including retries.
+    while _official_calls and time.monotonic()-_official_calls[0]>=61: _official_calls.popleft()
+    if len(_official_calls)>=10:
+        time.sleep(max(0,61-(time.monotonic()-_official_calls[0])))
+        while _official_calls and time.monotonic()-_official_calls[0]>=61: _official_calls.popleft()
+    _official_calls.append(time.monotonic())
+
 def get_json(url,token=None,cache=None):
     if cache is not None and cache.is_file(): return json.loads(cache.read_text())
     request=Request(url,headers={"User-Agent":"FootballResearchEngine/1.0",**({"X-Auth-Token":token} if token else {})})
     last=None
     for i in range(3):
         try:
+            if token: throttle_official()
             with urlopen(request,timeout=25) as res:
                 obj=json.load(res)
             if cache is not None:
@@ -79,9 +93,10 @@ def openfootball(code,year,cache_dir):
     obj=get_json(f"{BASE}/{season}/{code}.json",cache=cache_dir/f"{season}_{code}.json" if cache_dir else None)
     rows=[]
     for item in obj["matches"]:
+        if code=="en.2" and re.search(r"play.?off|semi.?final|final",str(item.get("round","")),re.I):continue
         day=date.fromisoformat(item["date"]);h=item["team1"];a=item["team2"]
         score=item.get("score")
-        gh,ga=safe_score(score.get("ft") if isinstance(score,dict) else None)
+        gh,ga=safe_score(score.get("ft") if isinstance(score,dict) else score)
         rows.append(Match(day,norm(h),norm(a),gh,ga,year,h,a,None,"FINISHED" if gh is not None else "SCHEDULED","OpenFootball"))
     return validate(rows)
 
@@ -90,6 +105,7 @@ def official(code,year,token):
     if "matches" not in obj:raise ValueError("API maç listesi dönmedi.")
     rows=[]
     for item in obj["matches"]:
+        if code=="ELC" and item.get("stage") not in {None,"REGULAR_SEASON","LEAGUE_STAGE"}:continue
         kick=datetime.fromisoformat(item["utcDate"].replace("Z","+00:00"))
         day=kick.astimezone(TR).date()
         h=item["homeTeam"].get("name");a=item["awayTeam"].get("name")

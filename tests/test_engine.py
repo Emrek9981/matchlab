@@ -4,6 +4,7 @@ from unittest.mock import patch
 import numpy as np
 from engine.model import Match, Form, chronological_features, GoalModel, result_probs, reweight_scores, summarize_matrix, metrics, blend_weights
 from engine.data import safe_score, openfootball, current_issues, norm, official
+from engine.build import historic_records
 
 class EngineTests(unittest.TestCase):
     def test_same_date_no_leakage(self):
@@ -61,6 +62,17 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(data[1].kickoff,"2026-12-26T16:00:00+00:00")
     def test_invalid_score(self):
         for x in [[-1,2],["1",2],[True,1],None]:self.assertEqual(safe_score(x),(None,None))
+    def test_history_replay_representation(self):
+        m=Match(date(2025,5,1),"a","b",2,1,2024,"A","B")
+        dc=np.ones((3,3))/9
+        r=historic_records([({"a":np.array([.6,.2,.2])},m,dc,None)],["a"],[1.0])[0]
+        self.assertEqual(r["actual"],[2,1]);self.assertEqual(r["season"],2024)
+        self.assertAlmostEqual(sum(r["probabilities"]),1.0)
+        np.testing.assert_allclose(r["probabilities"],[.6,.2,.2])
+    def test_championship_regular_only(self):
+        ms=[{"round":"Regular, Matchday 1","date":"2025-01-01","team1":"A","team2":"B","score":{"ft":[1,0]}},
+            {"round":"Finals, Semifinals","date":"2025-05-01","team1":"A","team2":"B","score":{"ft":[0,1]}}]
+        with patch("engine.data.get_json",return_value={"matches":ms}):self.assertEqual(len(openfootball("en.2",2024,None)),1)
     def test_weights(self):
         rows=[]
         for i in range(12):

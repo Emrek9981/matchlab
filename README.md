@@ -10,11 +10,11 @@ Kişisel ve ticari olmayan maç analitiği projesi. Statik web arayüzü, Python
 4. **Actions → Update football forecasts and publish → Run workflow** düğmesine basın. Yeşil başarı durumunu bekleyin. Pages bağlantısı depo ayarlarında gösterilir.
 5. Sonraki çalıştırmalar 6 saatte bir planlanır. GitHub Actions gecikebilir; 60 gün etkinlik olmayan herkese açık depolarda zamanlayıcı kapatılabilir. Bu olursa Actions'tan yeniden etkinleştirin. Ana dal `main` olmalıdır.
 
-**Not:** API anahtarı olmadan yalnızca açık veriyle çalışır. Eylül 2026'dan sonra açık kaynakta eksik sonuçlar bulunduğundan güncel maçlar saklanır. Sitede gerçek tarihsel test sonuçları görülebilir. API anahtarının ücretsiz planda mevcut sezonu çekebildiği henüz gerçek bir anahtarla doğrulanmamıştır; ilk Actions çalıştırmasında kaynak durumu incelenir. API verileri GitHub Secret ile alınır; ham API verileri dağıtılmaz, siteye yalnızca kaynak bilgisi, maç kartları ve türetilmiş analizler eklenir.
+**Not:** API anahtarı olmadan yalnızca açık veriyle çalışır. Eylül 2026'dan sonra açık kaynakta eksik sonuçlar bulunduğundan güncel maçlar saklanır. Sitede gerçek tarihsel test sonuçları görülebilir. Mevcut sezon için API anahtarı 23 Aralık 2026 tarihinde canlı yayında başarıyla doğrulandı. API verileri GitHub Secret ile alınır; ham API verileri dağıtılmaz, siteye yalnızca kaynak bilgisi, maç kartları ve türetilmiş analizler eklenir.
 
 ## 2. Model kapsamı
 
-- Ligler: Premier League, Bundesliga, La Liga, Serie A, Ligue 1.
+- Ligler: Premier League, Bundesliga, La Liga, Serie A, Ligue 1, Primeira Liga, Eredivisie ve Championship (normal sezon).
 - Eğitim: OpenFootball geçmiş skorları; güncel ve önceki sezon için, erişim varsa, Football-Data.org API.
 - Bağımsız Poisson log-lineer hücum/savunma modeli, zaman ağırlığı (365 gün yarı ömür) ve L2 düzenlileştirme.
 - Dixon–Coles: Poisson gol intensitelerine tahmin edilen düşük skor düzeltmesi. İki aşamalı fit, tam ortak MLE değildir.
@@ -24,8 +24,8 @@ Kişisel ve ticari olmayan maç analitiği projesi. Statik web arayüzü, Python
 - Dixon–Coles koşullu skor matrisi birleşik 1X2 tahminlerine uyarlanır. Tüm 1X2 ve skor olasılıklarının toplamı 1'dir. Skor isabeti bağımsız geçmiş test sezonunda raporlanır.
 - Her takvim ayının test modelleri önceki tarihlerde tamamlanan maçlarla eğitilir. Özellikler aynı tarih grubundaki maçlar tamamlanmadan hesaplanır. Her sezonun başında Elo kısmen ortalamaya çekilir.
 - Lig frekanslı basit tahmin modeli karşılaştırma ölçütüdür. Log Loss, Brier, RPS, 1X2 isabeti ve birleşik model için ilk skor isabeti gösterilir.
-- ELO ve gol beklentisi, sağlayıcı xG değeri değildir. Taktik, şut bazlı xG/xGA, oyuncular, sakatlık, hava, PPDA ve EPV verileri *henüz yoktur*. Geniş kapsamlı, lisanslı, maç öncesi zaman damgalı veri elde edildiğinde ablation testleriyle eklenmelidir.
-- Türkiye Süper Lig açık geçmiş veri kapsamı eksik, ücretsiz Football-Data.org kapsama listesinde mevcut değil; v1'de tahmin verilmez.
+- ELO ve gol beklentisi, sağlayıcı xG değeri değildir. Şut bazlı xG/xGA, doğrulanmış sakatlık, diziliş, PPDA ve taktik verileri için güvenilir, ek kota ve ücret riski yaratmayan kaynak doğrulanmadığından bu veriler dahil edilmez.
+- Türkiye Süper Lig açık geçmiş veri kapsamı eksik, ücretsiz Football-Data.org kapsama listesinde mevcut değil; güncel tahmin verilmez. Diğer ligler ve kupa turnuvaları farklı kaynak veya model gerektirir.
 
 ## 3. Veri kalitesi ve sınırlamalar
 
@@ -71,3 +71,9 @@ Aç: http://localhost:8000. `python -m engine.build --leagues PL` ile bir lig te
 - `site/data.json`: gerçekten indirilmiş geçmiş maçlardan hesaplanmış ilk test çıktısı. Canlı tahmin yoksa nedeni belirtilir.
 - `.github/workflows/publish.yml`: otomatik test, derleme, zamanlama ve GitHub Pages yayını.
 - `tests/test_engine.py`: birim testleri.
+
+## 7. V2 geçmiş maç testi
+
+- Geçmiş test ekranı ayrı JSON dosyalarından lig, sezon, tarih ve takım seçtirir. Doğrulama sezonundan sonraki üç sezonun mevcut tamamlanmış maçları için arşiv oluşturulur. Önce tahmin gösterilir, gerçek skor ancak kullanıcı açarsa görünür; bütün seçili sezonun 1X2/ilk skor/Log Loss ölçümleri de gösterilir. Bu tarihsel yeniden üretimdir, o tarihte gerçekten yayımlanmış tahmin değildir.
+- Championship normal sezonu kullanılır; playoff maçları aynı takım eşleşmesi tekrarına neden olduğundan dışarıda bırakılır. Mevcut Football-Data.org ücretsiz 10 istek/dakika sınırı korunur.
+- Ek aylık kredi kotası olan API veya ücretli hizmet eklenmemiştir. Şut bazlı xG/xGA, teyitli sakatlık ve taktiksel veriler gelecekte uygun, izinli ücretsiz kaynak doğrulandığında değerlendirilebilir.

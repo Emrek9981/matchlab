@@ -6,13 +6,24 @@ from .data import load_league, LEAGUES, TR
 from .model import *
 import numpy as np
 
+def historic_records(records,names,weights):
+    """Only validation weights from an earlier season are used for these records."""
+    result=[]
+    for p,m,dc,_ in records:
+        combined=normalize(sum(w*p[k] for k,w in zip(names,weights)))
+        stats=summarize_matrix(reweight_scores(dc,combined))
+        result.append({"season":m.season,"date":m.date.isoformat(),"home":m.home_name or m.home,"away":m.away_name or m.away,
+                       "actual":[m.hg,m.ag],"probabilities":stats["probabilities"],"expected_home":stats["expected_home"],
+                       "expected_away":stats["expected_away"],"top_scores":stats["top_scores"]})
+    return result
+
 def build_one(code,year,now,cache,token,use_catboost):
     name,_,country=LEAGUES[code]
     history,current,issues,warnings,coverage=load_league(code,year,now,cache,token)
     current_finished=[m for m in current if m.finished and m.date<=now.astimezone(TR).date()]
     output={"code":code,"name":name,"country":country,"data_issues":issues,"warnings":warnings,"coverage":coverage,
        "last_result":max([m.date.isoformat() for m in current_finished],default=None),
-       "current_source":current[0].source if current else None,"predictions":[],"evaluation":None}
+       "current_source":current[0].source if current else None,"predictions":[],"evaluation":None,"historical":[]}
     if len(history)<250:
         output["data_issues"].append("Model için yetersiz geçmiş maç.");return output
     rows,form=chronological_features(history)
@@ -25,6 +36,11 @@ def build_one(code,year,now,cache,token,use_catboost):
     output["evaluation"]={"validation_season":f"{year-3}/{year-2}","test_season":f"{year-2}/{year-1}",
        "weights":{k:float(w) for k,w in zip(names,weights)},"validation":eval_records(val,names,weights),
        "test":eval_records(test,names,weights)}
+    # Historical replay starts after the separate validation season. All recorded
+    # model fits and team-form features use strictly earlier data.
+    for replay_year in (year-2,year-1,year):
+        rec=test if replay_year==year-2 else backtest(rows,replay_year,use_catboost)
+        output["historical"].extend(historic_records(rec,names,weights))
     if issues:return output
     today=now.astimezone(TR).date()
     form.start_season(year)
@@ -61,8 +77,8 @@ def main():
     if now.tzinfo is None:now=now.replace(tzinfo=timezone.utc)
     local=now.astimezone(TR);year=local.year if local.month>=7 else local.year-1
     token=os.environ.get("FOOTBALL_DATA_TOKEN")
-    report={"version":"1.0.0","generated_at":now.isoformat(),"season":f"{year}/{year+1}","api_configured":bool(token),
-      "model_scope":"Maç sonuçları, gol sayıları, Elo, son 6 maç, saha ayrımı ve dinlenme. xG, kadro ve taktik verisi dahil değil.",
+    report={"version":"2.0.0","generated_at":now.isoformat(),"season":f"{year}/{year+1}","api_configured":bool(token),
+      "model_scope":"Maç sonuçları, gol sayıları, Elo, son 6 maç, saha ayrımı ve dinlenme. Şut bazlı xG/xGA, doğrulanmış sakatlık ve taktiksel veriler dahil değildir.",
       "catboost_enabled":bool(CatBoostClassifier and not args.no_catboost),"leagues":[]}
     for code in args.leagues:
         print(f"Building {code}...",flush=True)
@@ -78,6 +94,11 @@ def main():
         # Do not silently publish a total model failure.
         raise SystemExit("Hiçbir lig için başarıyla doğrulanmış model bulunamadı.")
     path=Path(args.out);path.parent.mkdir(parents=True,exist_ok=True)
+    history_dir=path.parent/"history";history_dir.mkdir(exist_ok=True)
+    for entry in report["leagues"]:
+        rows=entry.pop("historical",[])
+        entry["history_count"]=len(rows)
+        (history_dir/(entry["code"]+".json")).write_text(json.dumps(rows,ensure_ascii=False,separators=(",",":"),allow_nan=False),encoding="utf-8")
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8");tmp.replace(path)
 
 if __name__=="__main__":main()

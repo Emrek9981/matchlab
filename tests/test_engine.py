@@ -35,6 +35,15 @@ class EngineTests(unittest.TestCase):
         stats=summarize_matrix(matrix)
         self.assertAlmostEqual(sum(stats["probabilities"]),1)
         self.assertEqual(len(stats["top_scores"]),5)
+    def test_goal_scenarios(self):
+        mat=np.zeros((6,6))
+        mat[0,0],mat[3,0],mat[1,3],mat[4,1]=.1,.2,.3,.4
+        stats=summarize_matrix(mat)
+        np.testing.assert_allclose(stats["blank"],[.1,.3])
+        np.testing.assert_allclose(stats["three_plus"],[.6,.3])
+        self.assertAlmostEqual(stats["over35"],.7)
+        self.assertAlmostEqual(stats["btts"],.7)
+
     def test_metrics(self):
         r=metrics([[.8,.1,.1],[.1,.2,.7]],[0,2])
         self.assertEqual(r["accuracy"],1.0)
@@ -72,6 +81,7 @@ class EngineTests(unittest.TestCase):
     def test_championship_regular_only(self):
         ms=[{"round":"Regular, Matchday 1","date":"2025-01-01","team1":"A","team2":"B","score":{"ft":[1,0]}},
             {"round":"Finals, Semifinals","date":"2025-05-01","team1":"A","team2":"B","score":{"ft":[0,1]}}]
+        ms.append(dict(ms[0],round=None,stage="Playoffs"))
         with patch("engine.data.get_json",return_value={"matches":ms}):self.assertEqual(len(openfootball("en.2",2024,None)),1)
     def test_weights(self):
         rows=[]

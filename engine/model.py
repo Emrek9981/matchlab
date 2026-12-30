@@ -228,4 +228,7 @@ def summarize_matrix(mat):
     for ind in np.argsort(mat.ravel())[-5:][::-1]:
         h,a=np.unravel_index(ind,mat.shape);scores.append({"score":f"{h}-{a}","probability":float(mat[h,a])})
     return {"probabilities":p.tolist(),"expected_home":float((mat*grid[0]).sum()),"expected_away":float((mat*grid[1]).sum()),
+            "blank":[float(mat[0,:].sum()),float(mat[:,0].sum())],
+            "three_plus":[float(mat[3:,:].sum()),float(mat[:,3:].sum())],
+            "over35":float(mat[grid.sum(axis=0)>=4].sum()),
             "top_scores":scores,"over25":float(mat[grid.sum(axis=0)>=3].sum()),"btts":float(mat[1:,1:].sum())}

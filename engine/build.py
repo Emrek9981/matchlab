@@ -14,7 +14,7 @@ def historic_records(records,names,weights):
         stats=summarize_matrix(reweight_scores(dc,combined))
         result.append({"season":m.season,"date":m.date.isoformat(),"home":m.home_name or m.home,"away":m.away_name or m.away,
                        "actual":[m.hg,m.ag],"probabilities":stats["probabilities"],"expected_home":stats["expected_home"],
-                       "expected_away":stats["expected_away"],"top_scores":stats["top_scores"]})
+                       **stats})
     return result
 
 def build_one(code,year,now,cache,token,use_catboost):
@@ -77,7 +77,7 @@ def main():
     if now.tzinfo is None:now=now.replace(tzinfo=timezone.utc)
     local=now.astimezone(TR);year=local.year if local.month>=7 else local.year-1
     token=os.environ.get("FOOTBALL_DATA_TOKEN")
-    report={"version":"2.0.0","generated_at":now.isoformat(),"season":f"{year}/{year+1}","api_configured":bool(token),
+    report={"version":"2.1.0","generated_at":now.isoformat(),"season":f"{year}/{year+1}","api_configured":bool(token),
       "model_scope":"Maç sonuçları, gol sayıları, Elo, son 6 maç, saha ayrımı ve dinlenme. Şut bazlı xG/xGA, doğrulanmış sakatlık ve taktiksel veriler dahil değildir.",
       "catboost_enabled":bool(CatBoostClassifier and not args.no_catboost),"leagues":[]}
     for code in args.leagues:

@@ -93,7 +93,7 @@ def openfootball(code,year,cache_dir):
     obj=get_json(f"{BASE}/{season}/{code}.json",cache=cache_dir/f"{season}_{code}.json" if cache_dir else None)
     rows=[]
     for item in obj["matches"]:
-        if code=="en.2" and re.search(r"play.?off|semi.?final|final",str(item.get("round","")),re.I):continue
+        if code=="en.2" and re.search(r"play.?off|semi.?final|final",str(item.get("round",""))+" "+str(item.get("stage","")),re.I):continue
         day=date.fromisoformat(item["date"]);h=item["team1"];a=item["team2"]
         score=item.get("score")
         gh,ga=safe_score(score.get("ft") if isinstance(score,dict) else score)
